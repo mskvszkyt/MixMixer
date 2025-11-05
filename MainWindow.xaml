@@ -27,6 +27,69 @@
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="BorderBrush" Value="#404040"/>
         </Style>
+        
+        <!-- Player Item Template -->
+        <DataTemplate x:Key="PlayerItemTemplate">
+            <Grid Margin="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding}" 
+                          VerticalAlignment="Center"
+                          Foreground="#FFFFFF"
+                          FontSize="14"/>
+                <Button Grid.Column="1" 
+                        Width="30"
+                        Height="30"
+                        Margin="8,0,0,0"
+                        Click="SwitchTeam_Click"
+                        Tag="{Binding}"
+                        ToolTip="Switch Team">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="#3D3D3D" 
+                                    CornerRadius="15"
+                                    BorderThickness="1"
+                                    BorderBrush="#505050">
+                                <Path Data="M4,6 L20,6 L16,2 M20,10 L4,10 L8,14"
+                                      Stroke="#00FF9C"
+                                      StrokeThickness="2"
+                                      Width="12"
+                                      Height="12"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </DataTemplate>
+
+        <!-- ListBox Item Container Style -->
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Background" Value="#3D3D3D"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                BorderThickness="1"
+                                BorderBrush="#505050">
+                            <ContentPresenter/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#4D4D4D"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#505050"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
     <Grid Margin="15">
@@ -105,7 +168,12 @@
                 </Label>
                 <ListBox x:Name="lbxTeam1" 
                          Grid.Row="1"
-                         BorderThickness="0"/>
+                         BorderThickness="0"
+                         ItemTemplate="{StaticResource PlayerItemTemplate}"
+                         AllowDrop="True"
+                         PreviewMouseLeftButtonDown="ListBox_PreviewMouseLeftButtonDown"
+                         Drop="ListBox_Drop"
+                         DragEnter="ListBox_DragEnter"/>
             </Grid>
         </Border>
         <!--#endregion-->
@@ -130,7 +198,12 @@
                 </Label>
                 <ListBox x:Name="lbxTeam2" 
                          Grid.Row="1"
-                         BorderThickness="0"/>
+                         BorderThickness="0"
+                         ItemTemplate="{StaticResource PlayerItemTemplate}"
+                         AllowDrop="True"
+                         PreviewMouseLeftButtonDown="ListBox_PreviewMouseLeftButtonDown"
+                         Drop="ListBox_Drop"
+                         DragEnter="ListBox_DragEnter"/>
             </Grid>
         </Border>
         <!--#endregion-->
