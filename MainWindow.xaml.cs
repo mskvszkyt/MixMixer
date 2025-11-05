@@ -54,7 +54,9 @@ namespace MixMixer
 
         private void GetPlayers()
         {
-            players = tbxPlayers.Text.Split('\n').ToList();
+            players = tbxPlayers.Text
+                .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                .ToList();
         }
     }
 }
